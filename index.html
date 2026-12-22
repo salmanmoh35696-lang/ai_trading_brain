@@ -1,370 +1,118 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080e1b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Trading Brain</title>
 <style>
-:root{
---bg:#080e1b;--panel:#111b2d;--line:#263750;
---blue:#38bdf8;--green:#4ade80;--muted:#94a3b8;
-}
-*{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:#fff;
-font-family:Arial,sans-serif;
-}
-header{
-padding:22px 17px;background:#0c1628;
-border-bottom:1px solid var(--line);
-}
-.brand{font-size:23px;font-weight:bold;color:var(--blue)}
-.sub{color:var(--muted);font-size:12px;margin-top:7px}
-.status{color:var(--green);font-size:11px;margin-top:12px}
-nav{
-display:flex;gap:8px;padding:12px;
-overflow-x:auto;background:#0c1628;
-position:sticky;top:0;z-index:5;
-}
-nav button{
-background:#18263d;color:#cbd5e1;
-border:1px solid var(--line);
-padding:11px 14px;border-radius:9px;
-white-space:nowrap;
-}
-nav button.active{background:#075985;color:white}
-main{padding:15px;max-width:850px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:22px;margin:8px 0 15px}
-h3{color:var(--blue);margin-top:0}
-p{color:#bdc9d9;line-height:1.6;font-size:14px}
-.card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:13px;padding:17px;margin:12px 0;
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{
-background:#14243a;padding:15px;border-radius:11px;
-border:1px solid var(--line);
-}
-.stat strong{display:block;color:var(--blue);font-size:19px}
-.stat small{color:var(--muted)}
-.tag{color:var(--green);font-size:12px}
-button,.action{
-cursor:pointer;font-size:13px;
-}
-.action{
-background:#075985;color:white;border:0;
-padding:11px 14px;border-radius:8px;
-margin-top:8px;
-}
-input,select,textarea{
-width:100%;padding:12px;background:#0b1424;
-color:white;border:1px solid var(--line);
-border-radius:8px;margin:7px 0 13px;
-}
-.lesson{
-border:1px solid var(--line);border-radius:10px;
-padding:14px;margin:9px 0;background:#101d31;
-}
-.lesson button{
-background:none;border:0;color:var(--blue);
-padding:0;text-align:left;font-weight:bold;
-}
-.answer{display:none;color:#cbd5e1;margin-top:12px}
-footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
-hr{border:0;border-top:1px solid var(--line);margin:17px 0}
-@media(max-width:430px){
-.grid{grid-template-columns:1fr 1fr}
-main{padding:12px}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d18;color:#e8edf7;font-family:Arial,sans-serif}
+header{padding:20px;background:#101827;border-bottom:1px solid #26334a}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8}
+header p{color:#8998ad;font-size:12px;margin-top:6px}
+.container{padding:16px;max-width:1100px;margin:auto}
+h2{font-size:17px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#111c2d;border:1px solid #25344b;border-radius:12px;padding:15px}
+.card small{color:#91a0b7}
+.value{font-size:21px;font-weight:bold;margin-top:9px}
+.green{color:#22c58b}
+.red{color:#fb7185}
+.blue{color:#38bdf8}
+.list{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #25344b}
+button{background:#0284c7;color:white;border:0;border-radius:8px;padding:12px;width:100%;font-size:15px;margin-top:12px}
+select{background:#111c2d;color:white;padding:12px;border:1px solid #34445c;border-radius:8px;width:100%}
+.panel{background:#111c2d;padding:16px;border-radius:12px;border:1px solid #25344b;margin-top:12px}
+footer{text-align:center;color:#718096;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="brand">🧠 AI TRADING BRAIN</div>
-<div class="sub">Advanced Trading Education & Analysis Platform</div>
-<div class="status">● SYSTEM ONLINE | EDUCATIONAL MODE</div>
+<div class="logo">⚡ AI TRADING BRAIN</div>
+<p>Smart Market Intelligence Dashboard</p>
 </header>
 
-<nav>
-<button class="active" onclick="showPage('home',this)">Dashboard</button>
-<button onclick="showPage('order',this)">Order Flow</button>
-<button onclick="showPage('technical',this)">Indicators</button>
-<button onclick="showPage('academy',this)">Academy</button>
-<button onclick="showPage('practice',this)">Practice</button>
-<button onclick="showPage('journal',this)">Journal</button>
-<button onclick="showPage('brain',this)">AI Brain</button>
-</nav>
+<div class="container">
 
-<main>
-
-<section id="home" class="page active">
-<h2>Welcome to your Trading Brain 👋</h2>
-<p>Your central hub for learning market structure, technical analysis and order flow.</p>
-
+<h2>📊 Market Dashboard</h2>
 <div class="grid">
-<div class="stat"><strong>08+</strong><small>Learning modules</small></div>
-<div class="stat"><strong>04</strong><small>Market study areas</small></div>
-<div class="stat"><strong>24/7</strong><small>Study access</small></div>
-<div class="stat"><strong>V2.0</strong><small>Platform version</small></div>
+<div class="card"><small>Market Status</small><div class="value green">READY</div></div>
+<div class="card"><small>AI Engine</small><div class="value blue">V1.0</div></div>
+<div class="card"><small>Analysis</small><div class="value">MANUAL</div></div>
+<div class="card"><small>Data Connection</small><div class="value red">NOT CONNECTED</div></div>
 </div>
 
-<div class="card">
-<h3>📊 Market Study</h3>
-<p>Study Forex, Gold and Crypto market concepts using historical or practice charts.</p>
+<h2>📈 Market Watch</h2>
+<div class="panel">
+<div class="list"><span>GBPUSD</span><b>Waiting for data</b></div>
+<div class="list"><span>EURUSD</span><b>Waiting for data</b></div>
+<div class="list"><span>XAUUSD (GOLD)</span><b>Waiting for data</b></div>
+<div class="list"><span>BTCUSD</span><b>Waiting for data</b></div>
 </div>
 
-<div class="card">
-<h3>🔥 Order Flow Center</h3>
-<p>Learn how buyers and sellers interact using volume and order-flow concepts.</p>
-<button class="action" onclick="showPage('order')">Explore Order Flow</button>
+<h2>🧠 Order Flow Analysis</h2>
+<div class="grid">
+<div class="card"><small>Volume Delta</small><div class="value">--</div></div>
+<div class="card"><small>CVD</small><div class="value">--</div></div>
+<div class="card"><small>Footprint</small><div class="value blue">READY</div></div>
+<div class="card"><small>Liquidity</small><div class="value blue">READY</div></div>
 </div>
 
-<div class="card">
-<h3>🎓 Trading Academy</h3>
-<p>Start from market basics and gradually study advanced concepts.</p>
-<button class="action" onclick="showPage('academy')">Start Learning</button>
+<h2>📉 Technical Indicators</h2>
+<div class="panel">
+<div class="list"><span>RSI</span><b>Not connected</b></div>
+<div class="list"><span>EMA 20 / 50 / 200</span><b>Not connected</b></div>
+<div class="list"><span>VWAP</span><b>Not connected</b></div>
+<div class="list"><span>MACD</span><b>Not connected</b></div>
 </div>
 
-<div class="card">
-<h3>🧠 AI Brain</h3>
-<p>Educational concept assistant. Live market data and external AI connections are not yet enabled.</p>
-<button class="action" onclick="showPage('brain')">Open Brain</button>
-</div>
-</section>
-
-<section id="order" class="page">
-<h2>🔥 Order Flow Laboratory</h2>
-<p>Understand the interaction between buyers and sellers.</p>
-
-<div class="card">
-<h3>1. Footprint Chart</h3>
-<p>Learn bid volume, ask volume and volume distribution at individual price levels.</p>
-</div>
-<div class="card">
-<h3>2. Cumulative Volume Delta (CVD)</h3>
-<p>Study the cumulative difference between aggressive buying and selling volume.</p>
-</div>
-<div class="card">
-<h3>3. Delta</h3>
-<p>Learn the difference between ask volume and bid volume.</p>
-</div>
-<div class="card">
-<h3>4. Imbalance</h3>
-<p>Understand differences in buying and selling volume across price levels.</p>
-</div>
-<div class="card">
-<h3>5. Absorption</h3>
-<p>Study situations where substantial trading activity occurs without much price movement.</p>
-</div>
-<div class="card">
-<h3>6. Volume Profile</h3>
-<p>Learn POC, Value Area High, Value Area Low and volume distribution.</p>
-</div>
-<div class="card">
-<h3>7. Liquidity</h3>
-<p>Study resting orders, liquidity pools and their relationship with market structure.</p>
-</div>
-<div class="card">
-<h3>8. Market Auction</h3>
-<p>Learn acceptance, rejection, balance and imbalance in auction markets.</p>
-</div>
-<div class="card">
-<h3>9. Open Interest</h3>
-<p>Understand outstanding derivatives contracts and their limitations as a market indicator.</p>
-</div>
-</section>
-
-<section id="technical" class="page">
-<h2>📈 Technical Analysis</h2>
-
-<div class="card">
-<h3>Market Structure</h3>
-<p>Higher High (HH), Higher Low (HL), Lower High (LH), Lower Low (LL), BOS and CHoCH.</p>
-</div>
-<div class="card">
-<h3>Indicators</h3>
-<p>RSI, MACD, EMA, SMA, VWAP, ATR and Bollinger Bands.</p>
-</div>
-<div class="card">
-<h3>Supply & Demand</h3>
-<p>Study supply zones, demand zones and price reactions.</p>
-</div>
-<div class="card">
-<h3>Candlestick Patterns</h3>
-<p>Doji, Engulfing, Hammer, Shooting Star and Pin Bar.</p>
-</div>
-<div class="card">
-<h3>Multi-Timeframe Analysis</h3>
-<p>Learn how to compare market structure across different timeframes.</p>
-</div>
-</section>
-
-<section id="academy" class="page">
-<h2>🎓 Trading Academy</h2>
-<p>Tap a lesson to reveal its explanation.</p>
-
-<div class="lesson">
-<button onclick="toggle('a1')">Lesson 01 — Market Structure +</button>
-<div id="a1" class="answer">Market structure describes how price creates higher highs, higher lows, lower highs and lower lows. Study these swings before studying advanced concepts.</div>
-</div>
-<div class="lesson">
-<button onclick="toggle('a2')">Lesson 02 — Liquidity +</button>
-<div id="a2" class="answer">Liquidity refers to the availability of orders to transact. Study equal highs, equal lows and areas where orders may accumulate.</div>
-</div>
-<div class="lesson">
-<button onclick="toggle('a3')">Lesson 03 — Footprint +</button>
-<div id="a3" class="answer">A footprint chart displays traded volume at individual price levels, often separating bid and ask volume.</div>
-</div>
-<div class="lesson">
-<button onclick="toggle('a4')">Lesson 04 — CVD +</button>
-<div id="a4" class="answer">CVD tracks cumulative buying volume minus selling volume, according to the data provider's calculation method.</div>
-</div>
-<div class="lesson">
-<button onclick="toggle('a5')">Lesson 05 — Volume Profile +</button>
-<div id="a5" class="answer">Volume Profile shows how much volume traded at different price levels during a selected period.</div>
-</div>
-<div class="lesson">
-<button onclick="toggle('a6')">Lesson 06 — VWAP +</button>
-<div id="a6" class="answer">VWAP is the volume-weighted average price over a selected trading period.</div>
-</div>
-<div class="lesson">
-<button onclick="toggle('a7')">Lesson 07 — Risk Management +</button>
-<div id="a7" class="answer">Learn why position sizing, predefined risk limits and consistency matter. Practice these concepts in simulation first.</div>
-</div>
-</section>
-
-<section id="practice" class="page">
-<h2>🧪 Practice Laboratory</h2>
-<div class="card">
-<h3>Market Concept Quiz</h3>
-<p>What does CVD measure?</p>
-<button class="action" onclick="quiz(1)">A. Cumulative buying minus selling volume</button>
-<br>
-<button class="action" onclick="quiz(2)">B. Moving average price</button>
-<br>
-<button class="action" onclick="quiz(3)">C. Market opening time</button>
-<p id="quizresult"></p>
-</div>
-<div class="card">
-<h3>Practice Checklist</h3>
-<label><input type="checkbox"> Identify market structure</label>
-<label><input type="checkbox"> Mark important price levels</label>
-<label><input type="checkbox"> Observe volume distribution</label>
-<label><input type="checkbox"> Record observations</label>
-<p>Use historical charts or paper trading for practice.</p>
-</div>
-</section>
-
-<section id="journal" class="page">
-<h2>📓 Trading Study Journal</h2>
-<div class="card">
-<label>Market / Instrument</label>
-<input id="market" placeholder="Example: GBPUSD">
-<label>Timeframe</label>
-<select id="tf">
+<h2>🤖 AI Market Analysis</h2>
+<div class="panel">
+<label>Select Trading Pair</label>
+<select id="pair">
+<option>GBPUSD</option>
+<option>EURUSD</option>
+<option>XAUUSD</option>
+<option>BTCUSD</option>
+</select>
+<br><br>
+<label>Select Timeframe</label>
+<select id="timeframe">
 <option>5 Minutes</option>
 <option>15 Minutes</option>
 <option>1 Hour</option>
 <option>4 Hours</option>
 <option>Daily</option>
 </select>
-<label>What did you observe?</label>
-<textarea id="observation" rows="4" placeholder="Write your market observations..."></textarea>
-<button class="action" onclick="saveNote()">Save Study Note</button>
-<p id="saved"></p>
+<button onclick="analyze()">Analyze Market</button>
+<div id="result" style="margin-top:15px;color:#38bdf8">
+Analysis engine awaiting live data connection.
 </div>
-<div id="notes"></div>
-</section>
-
-<section id="brain" class="page">
-<h2>🤖 AI Brain</h2>
-<div class="card">
-<p class="tag">EDUCATIONAL ASSISTANT — OFFLINE</p>
-<p>Ask about a trading concept. The assistant uses a built-in educational knowledge base, not live market information.</p>
-<input id="question" placeholder="Example: What is CVD?">
-<button class="action" onclick="askBrain()">Ask Brain</button>
-<hr>
-<div id="response">Your explanation will appear here.</div>
 </div>
-</section>
 
-</main>
+<h2>🎯 Trading Concepts</h2>
+<div class="panel">
+<div class="list"><span>1. Market Structure</span><b>Planned</b></div>
+<div class="list"><span>2. Order Blocks</span><b>Planned</b></div>
+<div class="list"><span>3. Liquidity Sweeps</span><b>Planned</b></div>
+<div class="list"><span>4. CVD Divergence</span><b>Planned</b></div>
+<div class="list"><span>5. Footprint Analysis</span><b>Planned</b></div>
+<div class="list"><span>6. Absorption</span><b>Planned</b></div>
+</div>
 
-<footer>
-AI TRADING BRAIN © 2026<br>
-Educational platform | Version 2.0
-</footer>
+<footer>AI TRADING BRAIN V1.0<br>Market analysis platform | Educational use</footer>
+</div>
 
 <script>
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-window.scrollTo(0,0);
+function analyze(){
+let pair=document.getElementById("pair").value;
+let tf=document.getElementById("timeframe").value;
+document.getElementById("result").innerHTML=
+"Selected Market: "+pair+"<br>Timeframe: "+tf+
+"<br><br>Live price feed aur AI engine abhi connect nahi hain. Real analysis ke liye data connection zaroori hai.";
 }
-function toggle(id){
-let el=document.getElementById(id);
-el.style.display=el.style.display==='block'?'none':'block';
-}
-function quiz(n){
-let r=document.getElementById('quizresult');
-r.textContent=n===1?'Correct! CVD tracks cumulative buying and selling volume.':'Not quite. Review Lesson 04 about CVD.';
-r.style.color=n===1?'#4ade80':'#fbbf24';
-}
-const knowledge={
-'cvd':'Cumulative Volume Delta tracks cumulative ask volume minus bid volume. Its accuracy depends on the quality and calculation of the volume data.',
-'footprint':'A footprint chart displays bid and ask traded volume at each price level. It helps study trading activity inside a candle.',
-'delta':'Delta is the difference between ask volume and bid volume for a selected period or price level.',
-'imbalance':'An imbalance is a relative difference between buying and selling volume at comparable price levels.',
-'absorption':'Absorption describes substantial aggressive trading being met by resting liquidity, with relatively limited price movement.',
-'liquidity':'Liquidity is the availability of orders in a market. It affects how easily participants can trade.',
-'vwap':'VWAP means Volume Weighted Average Price. It calculates average price weighted by traded volume.',
-'rsi':'RSI is a momentum indicator that measures the speed and magnitude of recent price changes.',
-'bos':'BOS means Break of Structure. It describes a price move beyond a relevant previous swing level.',
-'choch':'CHoCH means Change of Character. It describes a possible change in market structure.',
-'volume profile':'Volume Profile displays traded volume at different price levels over a chosen period.',
-'market structure':'Market structure studies swing highs and lows, including HH, HL, LH and LL.'
-};
-function askBrain(){
-let q=document.getElementById('question').value.toLowerCase();
-let out='I do not have a built-in explanation for that term yet. Try asking about CVD, footprint, delta, liquidity, VWAP, RSI or market structure.';
-for(let key in knowledge){
-if(q.includes(key)){out=knowledge[key];break;}
-}
-document.getElementById('response').textContent=out;
-}
-function saveNote(){
-let m=document.getElementById('market').value;
-let t=document.getElementById('tf').value;
-let o=document.getElementById('observation').value;
-if(!m||!o){document.getElementById('saved').textContent='Please enter a market and observation.';return;}
-let notes=JSON.parse(localStorage.getItem('brainNotes')||'[]');
-notes.unshift({m,t,o,date:new Date().toLocaleString()});
-localStorage.setItem('brainNotes',JSON.stringify(notes));
-document.getElementById('saved').textContent='Study note saved!';
-document.getElementById('market').value='';
-document.getElementById('observation').value='';
-renderNotes();
-}
-function renderNotes(){
-let notes=JSON.parse(localStorage.getItem('brainNotes')||'[]');
-document.getElementById('notes').innerHTML=notes.map(n=>
-'<div class="card"><h3>'+escapeText(n.m)+'</h3><p>'+escapeText(n.t)+' · '+escapeText(n.date)+'</p><p>'+escapeText(n.o)+'</p></div>'
-).join('');
-}
-function escapeText(s){
-let d=document.createElement('div');
-d.textContent=s;
-return d.innerHTML;
-}
-renderNotes();
 </script>
 </body>
 </html>
